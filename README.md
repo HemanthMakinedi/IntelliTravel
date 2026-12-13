@@ -15,6 +15,8 @@ Rather than returning generic AI text paragraphs, IntelliTravel orchestrates a c
 
 ## 🏗️ System Architecture
 
+![IntelliTravel Multi-Agent CrewAI Architecture](docs/diagrams/architecture.png)
+
 ```mermaid
 graph TD
     User([User / Browser]) -->|HTTP Request| Frontend[React + TypeScript + Vite Frontend]
@@ -138,8 +140,8 @@ Returns a sample recommendation clearly marked with `"is_demo_sample": true`. Do
 
 ### 1. Clone & Environment Setup
 ```bash
-git clone https://github.com/username/TravelRecommendationAgent.git
-cd TravelRecommendationAgent
+git clone https://github.com/HemanthMakinedi/IntelliTravel.git
+cd IntelliTravel
 ```
 
 ### 2. Backend Setup
@@ -174,6 +176,13 @@ npm install
 npm run dev
 ```
 Open `http://localhost:5173` in your browser.
+
+### 4. Docker Compose (Full Stack)
+```bash
+docker compose up --build
+```
+- Frontend UI: `http://localhost:5173`
+- Backend API & Docs: `http://localhost:8001/docs`
 
 ---
 
