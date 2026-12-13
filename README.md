@@ -7,7 +7,7 @@
 [![React + TypeScript](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-blue.svg)](https://reactjs.org/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Styling-Tailwind%20CSS-sky.svg)](https://tailwindcss.com/)
 
-**IntelliTravel** is a production-ready, portfolio-grade multi-agent travel recommendation application built using **CrewAI**, **FastAPI**, **Pydantic v2**, and **React (TypeScript + Vite)**.
+**IntelliTravel** is a portfolio-grade multi-agent travel recommendation application built using **CrewAI**, **FastAPI**, **Pydantic v2**, and **React (TypeScript + Vite)**.
 
 Rather than returning generic AI text paragraphs, IntelliTravel orchestrates a crew of **7 specialized AI agents** that collaborate sequentially to analyze travel constraints, conduct destination research, select categorized activities, calculate an itemized budget, construct a day-by-day timeline, audit for pacing/feasibility, and synthesize a structured recommendation.
 
@@ -172,7 +172,7 @@ Returns a sample recommendation clearly marked with `"is_demo_sample": true`. Do
 ## 📦 Installation & Local Setup
 
 ### Prerequisites
-- Python 3.10+
+- Python 3.13+
 - Node.js 18+ and npm
 
 ### 1. Clone & Environment Setup
