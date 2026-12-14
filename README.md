@@ -215,9 +215,13 @@ npm run dev
 Open `http://localhost:5173` in your browser.
 
 ### 4. Docker Compose (Full Stack)
+Create the environment file if you have not already done so, then add your LLM provider credentials to `.env`:
 ```bash
+cp .env.example .env
 docker compose up --build
 ```
+
+Docker Compose reads `.env` for the backend container. Keep `.env.example` as the committed template; do not put real API keys in it.
 - Frontend UI: `http://localhost:5173`
 - Backend API & Docs: `http://localhost:8001/docs`
 
