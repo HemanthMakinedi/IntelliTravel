@@ -164,7 +164,7 @@ def generate_sample_recommendation(req: TravelRequest) -> TravelRecommendation:
             preference=req.transportation,
             recommended_modes=["Local Taxi/Scooter Rental", "Intercity Express Train/Flight"],
             estimated_cost=round(transport_est, 2),
-            practical_tips=[
+            local_transit_tips=[
                 f"Reserve round-trip travel between {orig} and {dest} early to secure optimal rates.",
                 "Use licensed taxis or rideshare apps for daily local transit."
             ]
