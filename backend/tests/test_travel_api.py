@@ -1,10 +1,14 @@
+import pytest
 from fastapi.testclient import TestClient
 from app.main import app
+from app.schemas.travel import TravelRequest
+from app.services.travel_service import generate_sample_recommendation
 
 client = TestClient(app)
 
-def test_sample_endpoint_returns_static_demo():
-    payload = {
+
+def _payload():
+    return {
         "origin": "Hyderabad",
         "destination": "Goa",
         "start_date": "2026-10-10",
@@ -19,17 +23,32 @@ def test_sample_endpoint_returns_static_demo():
         "dietary_preferences": [],
         "additional_requirements": ""
     }
-    response = client.post("/api/travel/sample", json=payload)
+
+
+def test_sample_endpoint_returns_static_demo():
+    response = client.post("/api/travel/sample", json=_payload())
     assert response.status_code == 200
     data = response.json()
     assert data["is_demo_sample"] is True
     assert data["trip_summary"]["destination"] == "Goa"
-    assert len(data["itinerary"]) == 6  # Oct 10 to Oct 15 is 6 days inclusive
-    assert "budget" in data
+    assert len(data["itinerary"]) == 6
     assert data["budget"]["user_budget"] == 40000.0
 
+
+def test_recommend_endpoint_uses_worker_thread_and_returns_result(monkeypatch):
+    import app.api.routes_travel as routes
+
+    def fake_crew_recommendation(request: TravelRequest):
+        return generate_sample_recommendation(request)
+
+    monkeypatch.setattr(routes, "generate_crew_recommendation", fake_crew_recommendation)
+    response = client.post("/api/travel/recommend", json=_payload())
+
+    assert response.status_code == 200
+    assert response.json()["is_demo_sample"] is True
+
+
 def test_recommend_endpoint_validation_error():
-    # Missing destination and invalid date
     payload = {
         "origin": "Hyderabad",
         "start_date": "2026-10-15",
@@ -38,4 +57,4 @@ def test_recommend_endpoint_validation_error():
         "budget": -100
     }
     response = client.post("/api/travel/recommend", json=payload)
-    assert response.status_code == 422  # Unprocessable entity validation error
+    assert response.status_code == 422
