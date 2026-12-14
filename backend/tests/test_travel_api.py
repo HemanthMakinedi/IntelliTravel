@@ -58,3 +58,9 @@ def test_recommend_endpoint_validation_error():
     }
     response = client.post("/api/travel/recommend", json=payload)
     assert response.status_code == 422
+
+
+def test_sample_transportation_tips_match_response_schema():
+    recommendation = generate_sample_recommendation(TravelRequest(**_payload()))
+    assert recommendation.transportation.local_transit_tips
+    assert all("Reserve" in tip or "licensed taxis" in tip for tip in recommendation.transportation.local_transit_tips)
