@@ -1,5 +1,5 @@
 from typing import List, Optional
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, model_validator
 from datetime import datetime
 
 
@@ -18,19 +18,18 @@ class TravelRequest(BaseModel):
     dietary_preferences: List[str] = Field(default_factory=list, description="Dietary restrictions or preferences")
     additional_requirements: Optional[str] = Field("", description="Special requirements or notes")
 
-    @field_validator("end_date")
-    def validate_dates(cls, v, values):
-        if "start_date" in values.data:
-            try:
-                start = datetime.strptime(values.data["start_date"], "%Y-%m-%d")
-                end = datetime.strptime(v, "%Y-%m-%d")
-                if end < start:
-                    raise ValueError("End date must be after or equal to start date.")
-            except ValueError as e:
-                if "time data" in str(e):
-                    raise ValueError("Dates must be in YYYY-MM-DD format.")
-                raise e
-        return v
+    @model_validator(mode="after")
+    def validate_dates(self):
+        try:
+            start = datetime.strptime(self.start_date, "%Y-%m-%d")
+            end = datetime.strptime(self.end_date, "%Y-%m-%d")
+        except ValueError as exc:
+            raise ValueError("Dates must be in YYYY-MM-DD format.") from exc
+        if start.strftime("%Y-%m-%d") != self.start_date or end.strftime("%Y-%m-%d") != self.end_date:
+            raise ValueError("Dates must be in YYYY-MM-DD format.")
+        if end < start:
+            raise ValueError("End date must be after or equal to start date.")
+        return self
 
 
 class TripSummary(BaseModel):

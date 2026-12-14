@@ -41,3 +41,25 @@ def test_negative_budget():
             travelers=2,
             budget=-500
         )
+
+
+def test_invalid_start_date_format_is_rejected():
+    with pytest.raises(ValidationError):
+        TravelRequest(
+            origin="Hyderabad",
+            destination="Goa",
+            start_date="10-10-2026",
+            end_date="2026-10-15",
+            budget=40000,
+        )
+
+
+def test_non_canonical_date_format_is_rejected():
+    with pytest.raises(ValidationError):
+        TravelRequest(
+            origin="Hyderabad",
+            destination="Goa",
+            start_date="2026-10-10",
+            end_date="2026-10-5",
+            budget=40000,
+        )
